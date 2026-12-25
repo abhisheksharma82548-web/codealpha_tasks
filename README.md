@@ -1,114 +1,128 @@
-# NEXORA – Luxury E-Commerce Website
+# 🖤 NEXORA – Luxury E-Commerce Website
 
-**NEXORA** is a modern and responsive luxury e-commerce website built using Python and Django. It features a premium black-and-gold design with a smooth shopping experience.
+**NEXORA** is a modern, responsive luxury e-commerce website built using Python and Django. It features a premium black-and-gold design with a smooth shopping experience.
 
-## Features
+## ✨ Features
 
-- Luxury homepage and responsive design
+- Luxury homepage with responsive design
 - Product listing and product details
 - Product search functionality
 - Add to cart and cart management
-- Quantity update and remove items
-- Secure user registration and login
+- Update product quantities and remove items
+- User registration and login
 - Customer profile management
 - Checkout and order placement
 - Order history for customers
 - Automatic stock management
 - Django admin panel for product and order management
 
-## Technologies Used
+## 🛠️ Technologies Used
 
 - Python
 - Django
 - HTML5
 - CSS3
-- SQLite
 - JavaScript
+- SQLite
 
-## Project Structure
+## 📁 Project Structure
 
 ```text
 NEXORA-Ecommerce/
-│
 ├── config/
 ├── store/
 │   ├── migrations/
 │   └── templates/
 ├── manage.py
 ├── main.py
+├── README.md
 └── .gitignore
 ```
 
-## Installation and Setup
+## 📸 NEXORA Website Screenshots
 
-1. Clone the repository:
+### 🖤 Homepage – Hero Section
+
+![NEXORA Homepage](Screenshot%202026-12-25%20192840.png)
+
+### 🛍️ Products Collection – Part 1
+
+![NEXORA Products](Screenshot%202026-12-25%20193040.png)
+
+### ✨ Products Collection – Part 2
+
+![NEXORA More Products](Screenshot%202026-12-25%20193158.png)
+
+## 🚀 Installation and Setup
+
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/abhisheksharma82548-web/NEXORA-Ecommerce.git
 ```
 
-2. Open the project folder:
+### 2. Open the Project Folder
 
 ```bash
 cd NEXORA-Ecommerce
 ```
 
-3. Create a virtual environment:
+### 3. Create a Virtual Environment
 
 ```bash
 python -m venv .venv
 ```
 
-4. Activate the virtual environment on Windows:
+### 4. Activate Virtual Environment (Windows)
 
 ```bash
 .venv\Scripts\activate
 ```
 
-5. Install Django:
+### 5. Install Django
 
 ```bash
 pip install Django
 ```
 
-6. Apply migrations:
+### 6. Apply Database Migrations
 
 ```bash
 python manage.py migrate
 ```
 
-7. Create an admin account:
+### 7. Create an Admin Account
 
 ```bash
 python manage.py createsuperuser
 ```
 
-8. Run the development server:
+### 8. Run the Development Server
 
 ```bash
 python manage.py runserver
 ```
 
-9. Open the website:
+### 9. Open the Website
 
-http://127.0.0.1:8000/
+Website: http://127.0.0.1:8000/
 
-Admin panel:
+Admin Panel: http://127.0.0.1:8000/admin/
 
-http://127.0.0.1:8000/admin/
-
-## Admin Setup
+## ⚙️ Admin Setup
 
 After creating a superuser, log in to the Django admin panel and add products to start using the store.
 
-## Developer
+## 👨‍💻 Developer
 
 **Abhishek Sharma**
 
 GitHub: https://github.com/abhisheksharma82548-web
 
-## Project
+## 🎓 Internship Project
 
-NEXORA – Luxury E-Commerce Website
+Developed as part of the **CodeAlpha Full Stack Development Internship**.
 
-Developed as part of the CodeAlpha Full Stack Development Internship.
+---
+
+**NEXORA – The Art of Premium Living.**
