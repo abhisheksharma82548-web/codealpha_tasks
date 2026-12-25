@@ -1,0 +1,156 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}NEXORA | Premium Store{% endblock %}</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #101010;
+            color: white;
+        }
+
+        header {
+            background: #171717;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            border-bottom: 1px solid #333;
+        }
+
+        .logo {
+            color: #ff6b35;
+            font-size: 27px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-decoration: none;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+            margin-left: 18px;
+            transition: .3s;
+        }
+
+        header a:hover {
+            color: #ff6b35;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .logout-btn {
+            background: #ff6b35;
+            border: none;
+            color: white;
+            padding: 9px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        main {
+            max-width: 1200px;
+            margin: 35px auto;
+            padding: 0 20px;
+            min-height: 65vh;
+        }
+
+        footer {
+            background: #171717;
+            text-align: center;
+            padding: 25px;
+            color: #aaa;
+            border-top: 1px solid #333;
+        }
+
+        @media(max-width: 600px) {
+            header {
+                padding: 18px;
+            }
+
+            .nav-links {
+                gap: 10px;
+            }
+
+            header a {
+                margin-left: 0;
+            }
+        }
+    </style>
+
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+
+<header>
+
+    <a href="{% url 'home' %}" class="logo">
+        NEXORA.
+    </a>
+
+    <nav class="nav-links">
+
+        <a href="{% url 'home' %}">Home</a>
+
+        {% if user.is_authenticated %}
+
+            <a href="{% url 'profile' %}">My Profile</a>
+
+            <a href="{% url 'my_orders' %}">My Orders</a>
+
+            <a href="{% url 'cart' %}">Cart</a>
+
+            <span>Welcome, {{ user.username }}</span>
+
+            <form method="POST"
+                  action="{% url 'logout' %}"
+                  style="display:inline;">
+                {% csrf_token %}
+                <button type="submit" class="logout-btn">
+                    Logout
+                </button>
+            </form>
+
+        {% else %}
+
+            <a href="{% url 'cart' %}">Cart</a>
+
+            <a href="{% url 'login' %}">Login</a>
+
+            <a href="{% url 'signup' %}">Signup</a>
+
+        {% endif %}
+
+    </nav>
+
+</header>
+
+<main>
+    {% block content %}{% endblock %}
+</main>
+
+<footer>
+    © 2026 NEXORA. All Rights Reserved.
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,212 @@
+
+{% extends "store/base.html" %}
+
+{% block title %}My Orders | NEXORA Luxury{% endblock %}
+
+{% block content %}
+
+<style>
+.orders-container {
+    max-width: 950px;
+    margin: 30px auto;
+}
+
+.orders-heading {
+    text-align: center;
+    color: #d6ad60;
+    font-family: Georgia, serif;
+    font-size: 40px;
+    font-weight: normal;
+}
+
+.orders-subtitle {
+    text-align: center;
+    color: #aaa;
+    margin-bottom: 35px;
+}
+
+.order-card {
+    background: #191919;
+    border: 1px solid #554323;
+    padding: 28px;
+    margin: 22px 0;
+    transition: .3s;
+}
+
+.order-card:hover {
+    border-color: #d6ad60;
+    box-shadow: 0 5px 25px rgba(201, 155, 75, 0.08);
+}
+
+.order-card h3 {
+    color: #d6ad60;
+    font-family: Georgia, serif;
+    font-size: 25px;
+}
+
+.order-info {
+    color: #bbb;
+    line-height: 1.9;
+}
+
+.order-info strong {
+    color: #f5e9d2;
+}
+
+.order-status {
+    display: inline-block;
+    padding: 6px 13px;
+    border: 1px solid #c99b4b;
+    color: #d6ad60;
+    font-size: 13px;
+}
+
+.completed-status {
+    border-color: #80c98b;
+    color: #80c98b;
+}
+
+.order-card hr {
+    border: none;
+    border-top: 1px solid #554323;
+    margin: 20px 0;
+}
+
+.products-heading {
+    color: #d6ad60;
+    font-family: Georgia, serif;
+}
+
+.order-product {
+    color: #ccc;
+    padding: 8px 0;
+}
+
+.empty-orders {
+    background: #191919;
+    border: 1px solid #c99b4b;
+    padding: 45px 20px;
+    text-align: center;
+    margin-top: 25px;
+}
+
+.empty-orders h3 {
+    color: #d6ad60;
+    font-family: Georgia, serif;
+    font-size: 27px;
+}
+
+.empty-orders p {
+    color: #aaa;
+}
+
+.shop-btn {
+    display: inline-block;
+    background: #c99b4b;
+    color: #111;
+    padding: 13px 25px;
+    text-decoration: none;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+.shop-btn:hover {
+    background: #ff6b35;
+    color: white;
+}
+
+@media(max-width: 600px) {
+    .orders-heading {
+        font-size: 32px;
+    }
+
+    .order-card {
+        padding: 20px;
+    }
+}
+</style>
+
+<div class="orders-container">
+
+    <h1 class="orders-heading">My Orders</h1>
+
+    <p class="orders-subtitle">
+        Your personal NEXORA purchase history.
+    </p>
+
+    {% if orders %}
+
+        {% for order in orders %}
+
+            <div class="order-card">
+
+                <h3>Order #{{ order.id }}</h3>
+
+                <div class="order-info">
+
+                    <p>
+                        <strong>Order Date:</strong>
+                        {{ order.created_at|date:"d M Y, h:i A" }}
+                    </p>
+
+                    <p>
+                        <strong>Customer:</strong>
+                        {{ order.customer_name }}
+                    </p>
+
+                    <p>
+                        <strong>Status:</strong>
+
+                        {% if order.is_completed %}
+                            <span class="order-status completed-status">
+                                Completed
+                            </span>
+                        {% else %}
+                            <span class="order-status">
+                                Processing
+                            </span>
+                        {% endif %}
+                    </p>
+
+                </div>
+
+                <hr>
+
+                <h4 class="products-heading">Products Ordered</h4>
+
+                {% for item in order.items.all %}
+
+                    <p class="order-product">
+                        {{ item.product.name }}
+                        × {{ item.quantity }}
+                    </p>
+
+                {% endfor %}
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="empty-orders">
+
+            <h3>No Orders Yet!</h3>
+
+            <p>
+                You haven't placed any orders yet.
+                Your next purchase could be something special.
+            </p>
+
+            <a href="{% url 'home' %}" class="shop-btn">
+                START SHOPPING →
+            </a>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}
+

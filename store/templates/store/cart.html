@@ -1,0 +1,184 @@
+
+{% extends "store/base.html" %}
+
+{% block title %}Shopping Cart | NEXORA Luxury{% endblock %}
+
+{% block content %}
+
+<style>
+.cart-heading {
+    color: #f5e9d2;
+    font-family: Georgia, serif;
+    font-size: 38px;
+    margin-bottom: 10px;
+}
+
+.cart-subtitle {
+    color: #aaa;
+    margin-bottom: 35px;
+}
+
+.cart-item {
+    background: #191919;
+    border: 1px solid #554323;
+    padding: 25px;
+    margin-bottom: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.cart-item h3 {
+    color: #f5e9d2;
+    font-family: Georgia, serif;
+    font-size: 22px;
+    margin-top: 0;
+}
+
+.cart-price {
+    color: #d6ad60;
+    font-size: 18px;
+}
+
+.quantity-input {
+    width: 75px;
+    padding: 10px;
+    background: #252525;
+    border: 1px solid #806638;
+    color: white;
+}
+
+.update-btn, .checkout-btn {
+    background: #c99b4b;
+    color: #111;
+    border: none;
+    padding: 11px 18px;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.update-btn:hover, .checkout-btn:hover {
+    background: #ff6b35;
+    color: white;
+}
+
+.remove-btn {
+    background: transparent;
+    color: #ff6b35;
+    border: 1px solid #ff6b35;
+    padding: 10px 15px;
+    cursor: pointer;
+}
+
+.remove-btn:hover {
+    background: #ff6b35;
+    color: white;
+}
+
+.cart-summary {
+    background: #191919;
+    border: 1px solid #c99b4b;
+    padding: 25px;
+    margin-top: 30px;
+    text-align: right;
+}
+
+.cart-summary h2 {
+    color: #d6ad60;
+    font-family: Georgia, serif;
+}
+
+.continue-link {
+    display: inline-block;
+    color: #d6ad60;
+    text-decoration: none;
+    margin-top: 25px;
+}
+
+.empty-cart {
+    background: #191919;
+    border: 1px solid #554323;
+    padding: 45px;
+    text-align: center;
+    color: #ccc;
+}
+
+@media(max-width: 600px) {
+    .cart-heading { font-size: 30px; }
+    .cart-item { padding: 18px; }
+}
+</style>
+
+<h1 class="cart-heading">Your Shopping Cart</h1>
+<p class="cart-subtitle">A little luxury, just for you.</p>
+
+{% if cart_items %}
+
+    {% for item in cart_items %}
+
+        <div class="cart-item">
+
+            <div>
+                <h3>{{ item.product.name }}</h3>
+                <p class="cart-price">₹{{ item.product.price }}</p>
+                <p style="color:#aaa;">Subtotal: ₹{{ item.subtotal }}</p>
+            </div>
+
+            <div>
+                <form action="{% url 'update_cart' item.product.id %}" method="POST">
+                    {% csrf_token %}
+
+                    <label style="color:#ccc;">Quantity</label><br><br>
+
+                    <input type="number"
+                           name="quantity"
+                           value="{{ item.quantity }}"
+                           min="0"
+                           class="quantity-input">
+
+                    <button type="submit" class="update-btn">
+                        Update
+                    </button>
+                </form>
+            </div>
+
+            <div>
+                <form action="{% url 'remove_from_cart' item.product.id %}" method="POST">
+                    {% csrf_token %}
+
+                    <button type="submit" class="remove-btn">
+                        Remove
+                    </button>
+                </form>
+            </div>
+
+        </div>
+
+    {% endfor %}
+
+    <div class="cart-summary">
+        <h2>Total: ₹{{ total }}</h2>
+
+        <a href="{% url 'checkout' %}" class="checkout-btn">
+            PROCEED TO CHECKOUT →
+        </a>
+    </div>
+
+{% else %}
+
+    <div class="empty-cart">
+        <h2 style="color:#d6ad60;">Your Cart is Empty</h2>
+        <p>Discover something special from our collection.</p>
+    </div>
+
+{% endif %}
+
+<a href="{% url 'home' %}" class="continue-link">
+    ← Continue Shopping
+</a>
+
+{% endblock %}

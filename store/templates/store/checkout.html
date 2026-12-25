@@ -1,0 +1,210 @@
+
+{% extends "store/base.html" %}
+
+{% block title %}Checkout | NEXORA Luxury{% endblock %}
+
+{% block content %}
+
+<style>
+.checkout-heading {
+    color: #f5e9d2;
+    font-family: Georgia, serif;
+    font-size: 38px;
+    margin-bottom: 10px;
+}
+
+.checkout-subtitle {
+    color: #aaa;
+    margin-bottom: 30px;
+}
+
+.checkout-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    align-items: start;
+}
+
+.checkout-section {
+    background: #191919;
+    border: 1px solid #554323;
+    padding: 28px;
+}
+
+.checkout-section h2 {
+    color: #d6ad60;
+    font-family: Georgia, serif;
+    margin-top: 0;
+    margin-bottom: 25px;
+}
+
+.order-item {
+    border-bottom: 1px solid #393939;
+    padding: 15px 0;
+}
+
+.order-item h3 {
+    color: #f5e9d2;
+    margin-top: 0;
+}
+
+.order-item p {
+    color: #aaa;
+    margin: 7px 0;
+}
+
+.order-total {
+    color: #d6ad60;
+    font-size: 25px;
+    font-weight: bold;
+    margin-top: 25px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    color: #d6ad60;
+    margin-bottom: 9px;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 13px;
+    background: #252525;
+    border: 1px solid #554323;
+    color: white;
+    font-size: 15px;
+    outline: none;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: #d6ad60;
+}
+
+.place-order-btn {
+    width: 100%;
+    background: #c99b4b;
+    color: #111;
+    border: none;
+    padding: 15px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.place-order-btn:hover {
+    background: #ff6b35;
+    color: white;
+}
+
+.back-cart {
+    display: inline-block;
+    color: #d6ad60;
+    text-decoration: none;
+    margin-top: 25px;
+}
+
+.back-cart:hover {
+    color: #ff6b35;
+}
+
+@media(max-width: 750px) {
+    .checkout-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .checkout-heading {
+        font-size: 30px;
+    }
+}
+</style>
+
+<h1 class="checkout-heading">Secure Checkout</h1>
+<p class="checkout-subtitle">
+    Complete your details to place your NEXORA order.
+</p>
+
+<div class="checkout-layout">
+
+    <div class="checkout-section">
+
+        <h2>Order Summary</h2>
+
+        {% for item in cart_items %}
+
+            <div class="order-item">
+                <h3>{{ item.product.name }}</h3>
+
+                <p>Price: ₹{{ item.product.price }}</p>
+                <p>Quantity: {{ item.quantity }}</p>
+                <p>Subtotal: ₹{{ item.subtotal }}</p>
+            </div>
+
+        {% endfor %}
+
+        <div class="order-total">
+            Total Amount: ₹{{ total }}
+        </div>
+
+    </div>
+
+    <div class="checkout-section">
+
+        <h2>Customer Details</h2>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text"
+                       name="customer_name"
+                       placeholder="Enter your full name"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email"
+                       name="email"
+                       placeholder="Enter your email"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label>Phone Number</label>
+                <input type="tel"
+                       name="phone"
+                       placeholder="Enter your phone number"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label>Delivery Address</label>
+                <textarea name="address"
+                          rows="4"
+                          placeholder="Enter your complete delivery address"
+                          required></textarea>
+            </div>
+
+            <button type="submit" class="place-order-btn">
+                PLACE ORDER →
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<a href="{% url 'cart' %}" class="back-cart">
+    ← Back to Cart
+</a>
+
+{% endblock %}
