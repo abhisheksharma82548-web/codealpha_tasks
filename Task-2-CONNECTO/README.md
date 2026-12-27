@@ -114,7 +114,7 @@ python manage.py runserver
 
 ### 8. Open the Website
 
-[http://127.0.0.1:8000/](http://127.0.0.1:8000/)
+Website: http://127.0.0.1:8000/
 
 ## 👥 Connect Circles
 
@@ -138,7 +138,7 @@ Users can create, join and leave circles.
 
 **Abhishek Sharma**
 
-GitHub: [abhisheksharma82548-web](https://github.com/abhisheksharma82548-web)
+GitHub: https://github.com/abhisheksharma82548-web
 
 ## 🎓 Internship Project
 
@@ -146,4 +146,4 @@ Developed as part of the **CodeAlpha Full Stack Development Internship**.
 
 ---
 
-**CONNECTO – Connect. Share. Discover. 💜**s
+**CONNECTO – Connect. Share. Discover. 💜**
