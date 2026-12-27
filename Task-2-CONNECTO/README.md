@@ -1,64 +1,149 @@
+# 💜 CONNECTO – Your Digital Universe
 
-# CONNECTO - Social Media Platform
+**CONNECTO** is a modern, responsive social media platform built using Python and Django. It provides a space where users can connect, share posts, interact with others, and create their own circles of friends.
 
-CONNECTO is a modern social media platform developed using Django as part of the CodeAlpha Full Stack Development Internship.
+**Connect. Share. Discover.**
 
-## Features
+---
 
-- User Registration and Login
-- User Profiles
-- Create and Share Posts
-- Like and Unlike Posts
-- Comment on Posts
-- Follow and Unfollow Users
-- Search Users
-- Dark Mode
-- Connect Circles
-- Create, Join and Leave Circles
-- Responsive Design
+## 🌌 Project Overview
 
-## Technologies Used
+CONNECTO is a full-stack social media web application developed as part of the CodeAlpha Full Stack Development Internship. It features a futuristic purple-and-blue interface with social networking functionality.
+
+## ✨ Features
+
+- User registration and login
+- User profiles and profile editing
+- Create and share posts
+- Like and unlike posts
+- Comment on posts
+- Follow and unfollow users
+- Search users
+- Dark mode
+- Connect Circles – Create, join and leave groups
+- Responsive user interface
+
+## 🛠️ Technologies Used
 
 - Python
 - Django
 - SQLite
-- HTML
-- CSS
+- HTML5
+- CSS3
 - JavaScript
 
-## Project Structure
+## 📁 Project Structure
 
-- config/ - Django configuration
-- social/ - Main social media application
-- connect_circles/ - Connect Circles feature
-- screenshots/ - Project screenshots
-- manage.py - Django management file
+```text
+Task-2-CONNECTO/
+├── config/
+├── connect_circles/
+│   ├── migrations/
+│   ├── templates/
+│   ├── models.py
+│   └── views.py
+├── social/
+│   ├── migrations/
+│   ├── static/
+│   ├── templates/
+│   ├── models.py
+│   ├── views.py
+│   └── urls.py
+├── screenshots/
+├── manage.py
+└── README.md
+```
 
-## How to Run
+## 📸 CONNECTO Website Screenshots
 
-1. Open the project folder in PyCharm.
-2. Install Django:
+### 🏠 Homepage – Social Feed
 
-   pip install django
+![CONNECTO Homepage](screenshots/CONNECTO-Home.png)
 
-3. Run migrations:
+### 👤 User Profile
 
-   python manage.py migrate
+![CONNECTO Profile](screenshots/CONNECTO-Profile.png)
 
-4. Start the server:
+### 👥 Connect Circles
 
-   python manage.py runserver
+![CONNECTO Circles](screenshots/CONNECTO-Circles.png)
 
-5. Open http://127.0.0.1:8000/ in your browser.
+## 🚀 Installation and Setup
 
-## Screenshots
+### 1. Clone the Repository
 
-Screenshots are available in the screenshots folder.
+```bash
+git clone https://github.com/abhisheksharma82548-web/codealpha_tasks.git
+```
 
-## Internship
+### 2. Open the Project Folder
 
-Developed for CodeAlpha Full Stack Development Internship.
+```bash
+cd codealpha_tasks/Task-2-CONNECTO
+```
 
-## Project Name
+### 3. Create a Virtual Environment
 
-CONNECTO - Your Digital Universe
+```bash
+python -m venv .venv
+```
+
+### 4. Activate Virtual Environment (Windows)
+
+```powershell
+.venv\Scripts\activate
+```
+
+### 5. Install Django
+
+```bash
+pip install django
+```
+
+### 6. Apply Database Migrations
+
+```bash
+python manage.py migrate
+```
+
+### 7. Run the Development Server
+
+```bash
+python manage.py runserver
+```
+
+### 8. Open the Website
+
+[http://127.0.0.1:8000/](http://127.0.0.1:8000/)
+
+## 👥 Connect Circles
+
+Connect Circles allows users to create separate groups of friends based on their interests, such as:
+
+- Tech Friends
+- Gaming Friends
+- Study Groups
+- Close Friends
+
+Users can create, join and leave circles.
+
+## 🔮 Future Improvements
+
+- Real-time notifications
+- Private messaging
+- Image uploads
+- Improved social interactions
+
+## 👨‍💻 Developer
+
+**Abhishek Sharma**
+
+GitHub: [abhisheksharma82548-web](https://github.com/abhisheksharma82548-web)
+
+## 🎓 Internship Project
+
+Developed as part of the **CodeAlpha Full Stack Development Internship**.
+
+---
+
+**CONNECTO – Connect. Share. Discover. 💜**s
