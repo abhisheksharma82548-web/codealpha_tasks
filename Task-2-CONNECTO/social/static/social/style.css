@@ -1,0 +1,616 @@
+
+/* ==============================
+   CONNECTO - GLOBAL STYLING
+============================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f3ff;
+    color: #292546;
+}
+
+/* ==============================
+   TOP NAVIGATION
+============================== */
+
+.topbar {
+    height: 75px;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 5%;
+    box-shadow: 0 3px 15px rgba(50, 30, 100, 0.08);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.topbar h1 {
+    color: #7047eb;
+    font-size: 30px;
+    letter-spacing: 2px;
+}
+
+.topbar h1 span {
+    color: #4775ee;
+}
+
+.top-links {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.top-links a,
+.sidebar a {
+    color: #7047eb;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* ==============================
+   HOMEPAGE LAYOUT
+============================== */
+
+.layout {
+    max-width: 1450px;
+    margin: 30px auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr) 280px;
+    gap: 25px;
+    align-items: start;
+}
+
+.sidebar,
+.right-sidebar {
+    position: sticky;
+    top: 100px;
+}
+
+.sidebar,
+.people-card,
+.sidebar-note,
+.create-card,
+.post-card,
+.welcome-card {
+    background: white;
+    padding: 22px;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px rgba(80, 60, 150, 0.07);
+}
+
+.sidebar h3 {
+    color: #999;
+    font-size: 12px;
+    margin-bottom: 20px;
+}
+
+.sidebar > a {
+    display: block;
+    padding: 14px;
+    border-radius: 10px;
+    margin-bottom: 8px;
+}
+
+.sidebar > a:hover {
+    background: #f1edff;
+}
+
+.sidebar-note {
+    margin-top: 22px;
+    background: linear-gradient(135deg, #7047eb, #4775ee);
+    color: white;
+}
+
+.sidebar-note h3 {
+    color: white;
+    margin-bottom: 10px;
+}
+
+.sidebar-note p {
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+.feed {
+    min-width: 0;
+}
+
+/* ==============================
+   WELCOME SECTION
+============================== */
+
+.welcome-card {
+    background: linear-gradient(135deg, #7047eb, #4775ee);
+    color: white;
+    margin-bottom: 22px;
+}
+
+.welcome-card h2 {
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.welcome-card p {
+    color: #eeeaff;
+}
+
+/* ==============================
+   CREATE POST
+============================== */
+
+.create-card {
+    margin-bottom: 25px;
+}
+
+h2 {
+    margin-bottom: 15px;
+}
+
+.create-card h2,
+.people-card h2 {
+    color: #352b63;
+    font-size: 20px;
+}
+
+textarea,
+input {
+    width: 100%;
+    padding: 14px;
+    margin: 12px 0;
+    border: 1px solid #ded8f5;
+    border-radius: 12px;
+    font-size: 15px;
+    outline: none;
+    background: #faf9ff;
+    font-family: inherit;
+}
+
+textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+textarea:focus,
+input:focus {
+    border-color: #7047eb;
+}
+
+.post-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+#charCount,
+.muted {
+    color: #999;
+    font-size: 13px;
+}
+
+/* ==============================
+   BUTTONS
+============================== */
+
+button {
+    background: linear-gradient(135deg, #7047eb, #4775ee);
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(112, 71, 235, 0.25);
+}
+
+/* ==============================
+   POSTS
+============================== */
+
+.section-heading {
+    color: #352b63;
+    margin: 25px 0 15px;
+}
+
+.post-card {
+    margin-bottom: 20px;
+}
+
+.post-user,
+.person {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #eee9ff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.post-user h3 {
+    margin-bottom: 5px;
+}
+
+.post-user a,
+.person a {
+    color: #7047eb;
+    text-decoration: none;
+}
+
+.post-user small {
+    color: #999;
+}
+
+.post-content {
+    margin: 22px 0;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.post-stats {
+    color: #777;
+    font-size: 14px;
+    padding: 12px 0;
+}
+
+.post-stats span {
+    margin-left: 15px;
+}
+
+.secondary-btn {
+    margin: 5px 0;
+}
+
+/* ==============================
+   COMMENTS
+============================== */
+
+hr {
+    border: none;
+    border-top: 1px solid #eee;
+    margin: 18px 0;
+}
+
+.comment {
+    background: #f8f6ff;
+    padding: 12px;
+    border-radius: 10px;
+    margin: 10px 0;
+}
+
+.comment p {
+    margin-top: 5px;
+    overflow-wrap: anywhere;
+}
+
+.comment a {
+    color: #7047eb;
+    text-decoration: none;
+}
+
+/* ==============================
+   DISCOVER PEOPLE
+============================== */
+
+.right-sidebar .people-card {
+    margin-bottom: 20px;
+}
+
+.person {
+    padding: 14px 0;
+    border-bottom: 1px solid #f0edfa;
+}
+
+.person-info {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.person-info strong,
+.person-info a {
+    display: block;
+    font-size: 13px;
+}
+
+.person-info > a {
+    margin-top: 5px;
+    color: #999;
+    font-weight: normal;
+}
+
+.follow-btn {
+    padding: 8px 12px;
+    font-size: 11px;
+}
+
+/* ==============================
+   PROFILE PAGE
+============================== */
+
+.profile-layout {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.profile-header {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+    background: white;
+    padding: 35px;
+    border-radius: 22px;
+    box-shadow: 0 5px 20px rgba(80, 60, 150, 0.08);
+}
+
+.profile-avatar img,
+.default-avatar {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #7047eb;
+}
+
+.default-avatar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #eee9ff;
+    font-size: 55px;
+}
+
+.profile-info {
+    flex: 1;
+}
+
+.profile-info h2 {
+    color: #7047eb;
+    font-size: 28px;
+}
+
+.profile-info > p {
+    color: #777;
+    line-height: 1.6;
+    margin: 12px 0;
+}
+
+.profile-stats {
+    display: flex;
+    gap: 25px;
+    margin: 20px 0;
+    flex-wrap: wrap;
+}
+
+.profile-stats span {
+    color: #777;
+    font-size: 14px;
+}
+
+.profile-stats strong {
+    color: #352b63;
+    font-size: 19px;
+}
+
+.edit-btn {
+    display: inline-block;
+    background: linear-gradient(135deg, #7047eb, #4775ee);
+    color: white;
+    padding: 11px 22px;
+    border-radius: 25px;
+    text-decoration: none;
+}
+
+.profile-post-heading {
+    margin: 35px 0 18px;
+    color: #352b63;
+}
+
+.profile-post {
+    background: white;
+    padding: 25px;
+    margin-bottom: 18px;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px rgba(80, 60, 150, 0.06);
+}
+
+.profile-post p {
+    line-height: 1.7;
+    margin-bottom: 10px;
+}
+
+.profile-post small {
+    color: #999;
+}
+
+.back-home {
+    margin: 30px 0;
+}
+
+.back-home a {
+    color: #7047eb;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* ==============================
+   LOGIN AND SIGNUP PAGES
+============================== */
+
+.auth-container {
+    min-height: calc(100vh - 75px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 15px;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 450px;
+    background: white;
+    padding: 40px;
+    border-radius: 22px;
+    box-shadow: 0 8px 30px rgba(80, 60, 150, 0.10);
+}
+
+.auth-card h2 {
+    color: #7047eb;
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+.auth-card > p {
+    color: #888;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.auth-card form p {
+    margin: 15px 0;
+    color: #555;
+}
+
+.auth-card form label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 7px;
+}
+
+.auth-card form input {
+    margin: 5px 0 12px;
+}
+
+.auth-card form button {
+    width: 100%;
+    margin-top: 15px;
+}
+
+.auth-switch {
+    text-align: center;
+    margin-top: 25px;
+    color: #777;
+    font-size: 14px;
+}
+
+.auth-switch a {
+    color: #7047eb;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+/* ==============================
+   RESPONSIVE DESIGN
+============================== */
+
+@media (max-width: 1000px) {
+    .layout {
+        grid-template-columns: 180px minmax(0, 1fr);
+    }
+
+    .right-sidebar {
+        position: static;
+        grid-column: 2;
+    }
+}
+
+@media (max-width: 650px) {
+    .topbar {
+        padding: 0 15px;
+        height: 65px;
+    }
+
+    .topbar h1 {
+        font-size: 23px;
+    }
+
+    .top-links {
+        gap: 10px;
+        font-size: 12px;
+    }
+
+    .layout {
+        display: flex;
+        flex-direction: column;
+        padding: 0 12px;
+        margin-top: 15px;
+    }
+
+    .sidebar,
+    .feed,
+    .right-sidebar {
+        width: 100%;
+        position: static;
+    }
+
+    .sidebar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+    }
+
+    .sidebar h3,
+    .sidebar-note {
+        display: none;
+    }
+
+    .sidebar > a {
+        margin: 0;
+        padding: 10px;
+    }
+
+    .welcome-card h2 {
+        font-size: 21px;
+    }
+
+    .post-actions {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 600px) {
+    .profile-header {
+        flex-direction: column;
+        text-align: center;
+        padding: 22px;
+    }
+
+    .profile-stats {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .profile-info h2 {
+        font-size: 23px;
+    }
+}
+
+@media (max-width: 500px) {
+    .auth-card {
+        padding: 25px;
+    }
+}

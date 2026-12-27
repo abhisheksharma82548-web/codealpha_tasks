@@ -1,0 +1,1053 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CONNECTO | Your Social Universe</title>
+    <link rel="stylesheet" href="{% static 'social/style.css' %}">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #090914;
+            color: #f4f1ff;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            transition: background .3s, color .3s;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .topbar {
+            height: 75px;
+            padding: 0 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(13, 12, 29, .88);
+            backdrop-filter: blur(18px);
+            border-bottom: 1px solid rgba(153, 116, 255, .17);
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: 900;
+            letter-spacing: 1px;
+            background: linear-gradient(90deg, #a78bfa, #38bdf8);
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .logo span {
+            color: #38bdf8;
+        }
+
+        .top-links {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .top-links a {
+            color: #d5cef1;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .top-links a:hover {
+            color: #9c83ff;
+        }
+
+        .theme-btn {
+            border: 1px solid #6650a9;
+            background: #211a3d;
+            color: white;
+            border-radius: 25px;
+            padding: 9px 15px;
+            cursor: pointer;
+        }
+
+        .layout {
+            max-width: 1500px;
+            margin: 30px auto;
+            padding: 0 25px;
+            display: grid;
+            grid-template-columns: 230px minmax(0, 1fr) 280px;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .sidebar,
+        .right-sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .glass {
+            background: linear-gradient(
+                145deg,
+                rgba(35, 29, 66, .92),
+                rgba(18, 18, 39, .96)
+            );
+            border: 1px solid rgba(160, 130, 255, .19);
+            border-radius: 20px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, .25);
+            backdrop-filter: blur(15px);
+        }
+
+        .menu-card {
+            padding: 23px 17px;
+        }
+
+        .menu-title {
+            color: #8881a9;
+            font-size: 11px;
+            letter-spacing: 2px;
+            margin: 0 0 17px 10px;
+        }
+
+        .sidebar > .menu-card > a {
+            display: block;
+            padding: 13px;
+            margin: 6px 0;
+            border-radius: 12px;
+            color: #d6d0ed;
+            font-weight: 600;
+            transition: .25s;
+        }
+
+        .sidebar > .menu-card > a:hover {
+            background: linear-gradient(90deg, #49338b, #263b70);
+            color: white;
+            transform: translateX(4px);
+        }
+
+        .brand-card {
+            padding: 22px;
+            background: linear-gradient(140deg, #5428b8, #164d9b);
+            border-radius: 20px;
+            box-shadow: 0 0 25px rgba(107, 76, 255, .2);
+        }
+
+        .brand-card h3 {
+            margin-top: 0;
+        }
+
+        .brand-card p {
+            color: #e4ddff;
+            line-height: 1.7;
+            font-size: 13px;
+        }
+
+        .welcome-card {
+            padding: 35px;
+            border-radius: 23px;
+            background:
+                radial-gradient(circle at 85% 15%, rgba(39, 177, 255, .3), transparent 35%),
+                linear-gradient(120deg, #392078, #172c60 75%, #101b39);
+            border: 1px solid rgba(161, 132, 255, .3);
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 22px;
+        }
+
+        .welcome-card::after {
+            content: "✦";
+            position: absolute;
+            right: 35px;
+            top: 10px;
+            font-size: 95px;
+            color: rgba(255, 255, 255, .08);
+        }
+
+        .welcome-card h2 {
+            font-size: 29px;
+            margin: 0 0 12px;
+        }
+
+        .welcome-card p {
+            color: #d6d1f2;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        .welcome-tag {
+            display: inline-block;
+            padding: 7px 13px;
+            margin-bottom: 17px;
+            border: 1px solid rgba(255,255,255,.25);
+            border-radius: 20px;
+            font-size: 11px;
+            letter-spacing: 1px;
+            color: #d9ccff;
+        }
+
+        .create-card {
+            padding: 23px;
+            margin-bottom: 25px;
+        }
+
+        .create-card h2 {
+            margin: 0 0 17px;
+            font-size: 19px;
+        }
+
+        textarea,
+        .search-form input {
+            width: 100%;
+            background: #111126;
+            color: white;
+            border: 1px solid #39345c;
+            border-radius: 13px;
+            padding: 15px;
+            font-family: inherit;
+            font-size: 14px;
+            outline: none;
+        }
+
+        textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        textarea:focus,
+        .search-form input:focus {
+            border-color: #9270ff;
+            box-shadow: 0 0 12px rgba(130, 95, 255, .18);
+        }
+
+        textarea::placeholder,
+        input::placeholder {
+            color: #817a9f;
+        }
+
+        .post-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-top: 14px;
+        }
+
+        #charCount {
+            color: #9189b0;
+            font-size: 12px;
+        }
+
+        button {
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .primary-btn {
+            background: linear-gradient(110deg, #7849e9, #238fe4);
+            color: white;
+            border: none;
+            border-radius: 11px;
+            padding: 12px 20px;
+            font-weight: 700;
+            transition: .25s;
+        }
+
+        .primary-btn:hover {
+            box-shadow: 0 0 20px rgba(119, 82, 255, .45);
+            transform: translateY(-2px);
+        }
+
+        .section-heading {
+            font-size: 21px;
+            margin: 28px 0 17px;
+        }
+
+        .post-card {
+            padding: 23px;
+            margin-bottom: 20px;
+            transition: .25s;
+            animation: appear .5s ease;
+        }
+
+        .post-card:hover {
+            border-color: rgba(143, 113, 255, .55);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 35px rgba(50, 32, 110, .2);
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .post-user {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+        }
+
+        .avatar {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+            font-size: 21px;
+            background: linear-gradient(135deg, #7848df, #148dc7);
+            border: 2px solid #a88aff;
+        }
+
+        .post-user h3 {
+            margin: 0 0 5px;
+            font-size: 15px;
+        }
+
+        .post-user h3 a,
+        .comment a,
+        .person-info a {
+            color: #b7a2ff;
+        }
+
+        .post-user small {
+            color: #8983a5;
+            font-size: 12px;
+        }
+
+        .post-content {
+            line-height: 1.8;
+            margin: 22px 0;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            color: #e7e2f7;
+        }
+
+        .post-stats {
+            color: #a59cbf;
+            font-size: 13px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid #34304c;
+            margin-bottom: 15px;
+        }
+
+        .post-stats span {
+            margin-left: 15px;
+        }
+
+        .secondary-btn {
+            background: #292044;
+            color: #d9ccff;
+            border: 1px solid #59468d;
+            border-radius: 9px;
+            padding: 9px 15px;
+            margin: 5px 0;
+            transition: .2s;
+        }
+
+        .secondary-btn:hover {
+            background: #49317d;
+        }
+
+        .post-card hr {
+            border: none;
+            border-top: 1px solid #34304c;
+            margin: 20px 0;
+        }
+
+        .post-card h4 {
+            margin: 0 0 12px;
+        }
+
+        .comment {
+            background: #17172e;
+            border: 1px solid #302b4c;
+            padding: 13px;
+            border-radius: 12px;
+            margin: 9px 0;
+        }
+
+        .comment p {
+            font-size: 14px;
+            margin: 7px 0 0;
+            color: #d8d2ec;
+        }
+
+        .comment-form {
+            margin-top: 15px;
+        }
+
+        .comment-form textarea {
+            min-height: 65px;
+        }
+
+        .muted {
+            color: #8983a5;
+            font-size: 13px;
+        }
+
+        .people-card {
+            padding: 21px;
+        }
+
+        .people-card h2 {
+            font-size: 18px;
+            margin: 0 0 17px;
+        }
+
+        .search-form {
+            margin-bottom: 15px;
+        }
+
+        .search-form input {
+            padding: 12px;
+        }
+
+        .search-form button {
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .clear-search {
+            display: block;
+            text-align: center;
+            margin-top: 10px;
+            color: #b6a1ff;
+            font-size: 12px;
+        }
+
+        .person {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 13px 0;
+            border-bottom: 1px solid #35304e;
+        }
+
+        .person:last-child {
+            border-bottom: none;
+        }
+
+        .person .avatar {
+            width: 38px;
+            height: 38px;
+            font-size: 17px;
+        }
+
+        .person-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .person-info a {
+            display: block;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        .person-info strong {
+            font-size: 13px;
+        }
+
+        .follow-btn {
+            padding: 8px 11px;
+            font-size: 11px;
+            border-radius: 9px;
+            border: none;
+            color: white;
+            background: linear-gradient(110deg, #7446db, #258be1);
+        }
+
+        .right-note {
+            padding: 20px;
+        }
+
+        .right-note h3 {
+            margin-top: 0;
+            color: #c2aaff;
+        }
+
+        .right-note p {
+            color: #b2a9d0;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .join-card {
+            padding: 22px;
+        }
+
+        .join-card h2 {
+            margin-top: 0;
+        }
+
+        .join-card a {
+            color: #b7a2ff;
+        }
+
+        /* LIGHT MODE */
+
+        body.light-mode {
+            background: #f1effb;
+            color: #27213e;
+        }
+
+        body.light-mode .topbar {
+            background: rgba(255,255,255,.92);
+        }
+
+        body.light-mode .top-links a {
+            color: #51456e;
+        }
+
+        body.light-mode .glass {
+            background: rgba(255,255,255,.95);
+            border-color: #e3ddf7;
+            box-shadow: 0 7px 25px rgba(50, 35, 100, .07);
+        }
+
+        body.light-mode .menu-title {
+            color: #89809e;
+        }
+
+        body.light-mode .sidebar > .menu-card > a {
+            color: #51456e;
+        }
+
+        body.light-mode .sidebar > .menu-card > a:hover {
+            color: #6544c9;
+            background: #eee9ff;
+        }
+
+        body.light-mode textarea,
+        body.light-mode .search-form input {
+            background: #f8f7ff;
+            color: #29223f;
+            border-color: #ddd5ef;
+        }
+
+        body.light-mode .post-content,
+        body.light-mode .comment p {
+            color: #38314f;
+        }
+
+        body.light-mode .post-stats,
+        body.light-mode .post-user small,
+        body.light-mode .muted,
+        body.light-mode #charCount {
+            color: #817894;
+        }
+
+        body.light-mode .comment {
+            background: #f3f0fb;
+            border-color: #e3ddf2;
+        }
+
+        body.light-mode .post-card hr,
+        body.light-mode .post-stats,
+        body.light-mode .person {
+            border-color: #e5dff0;
+        }
+
+        body.light-mode .secondary-btn {
+            background: #eee9ff;
+            color: #57418e;
+            border-color: #d7cafa;
+        }
+
+        body.light-mode .post-user h3 a,
+        body.light-mode .comment a,
+        body.light-mode .person-info a {
+            color: #6546bd;
+        }
+
+        @media (max-width: 1050px) {
+            .layout {
+                grid-template-columns: 190px minmax(0, 1fr);
+            }
+
+            .right-sidebar {
+                display: none;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .layout {
+                display: flex;
+                flex-direction: column;
+                padding: 0 12px;
+                margin: 16px auto;
+            }
+
+            .sidebar {
+                display: none;
+            }
+
+            .feed {
+                width: 100%;
+            }
+
+            .topbar {
+                padding: 12px 15px;
+                height: auto;
+                gap: 10px;
+                flex-wrap: wrap;
+            }
+
+            .logo {
+                font-size: 22px;
+            }
+
+            .top-links {
+                gap: 10px;
+                font-size: 12px;
+            }
+
+            .welcome-card {
+                padding: 25px;
+            }
+
+            .welcome-card h2 {
+                font-size: 23px;
+            }
+
+            .post-card,
+            .create-card {
+                padding: 17px;
+            }
+
+            .post-actions {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="topbar">
+    <h1 class="logo">CONNECTO<span>.</span></h1>
+
+    <div class="top-links">
+        <button type="button" class="theme-btn" id="themeToggle">
+            ☀️ Light Mode
+        </button>
+
+        {% if user.is_authenticated %}
+            <a href="{% url 'profile' user.username %}">
+                👤 @{{ user.username }}
+            </a>
+            <a href="{% url 'logout' %}">Logout</a>
+        {% else %}
+            <a href="{% url 'login' %}">Login</a>
+            <a href="{% url 'signup' %}">Sign Up</a>
+        {% endif %}
+    </div>
+</header>
+
+<div class="layout">
+
+    <!-- LEFT SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="glass menu-card">
+            <h3 class="menu-title">YOUR UNIVERSE</h3>
+
+            <a href="{% url 'feed' %}">✦ Home Feed</a>
+
+            {% if user.is_authenticated %}
+                <a href="{% url 'profile' user.username %}">
+                    ◈ My Profile
+                </a>
+                <a href="#feed">◎ Latest Posts</a>
+                <a href="#discover">✧ Discover People</a>
+                <a href="{% url 'logout' %}">↗ Logout</a>
+            {% else %}
+                <a href="{% url 'login' %}">◈ Login</a>
+                <a href="{% url 'signup' %}">✧ Join CONNECTO</a>
+            {% endif %}
+        </div>
+
+        <div class="brand-card">
+            <h3>✦ CONNECTO</h3>
+            <p>
+                Not just a social platform.
+                It's your universe to express,
+                explore and connect.
+            </p>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN FEED -->
+
+    <main class="feed">
+
+        <section class="welcome-card">
+            <span class="welcome-tag">YOUR DIGITAL UNIVERSE</span>
+
+            <h2>
+                Your world. Your identity. ✦
+            </h2>
+
+            <p>
+                Discover people, share your thoughts
+                and create meaningful connections.
+                Welcome to a different social experience.
+            </p>
+        </section>
+
+
+        {% if user.is_authenticated %}
+
+        <section class="glass create-card">
+
+            <h2>✧ Create Your Moment</h2>
+
+            <form method="POST" action="{% url 'create_post' %}">
+                {% csrf_token %}
+
+                <textarea
+                    id="postContent"
+                    name="content"
+                    placeholder="What's happening in your universe, @{{ user.username }}?"
+                    maxlength="500"
+                    required
+                ></textarea>
+
+                <div class="post-actions">
+                    <p id="charCount">0 / 500 characters</p>
+
+                    <button type="submit" class="primary-btn">
+                        Share Your Moment ↗
+                    </button>
+                </div>
+            </form>
+
+        </section>
+
+        {% else %}
+
+        <section class="glass join-card">
+            <h2>Welcome to CONNECTO ✦</h2>
+
+            <p>
+                Join our community to share your moments,
+                connect with people and express yourself.
+            </p>
+
+            <a href="{% url 'signup' %}">
+                Create Your Account →
+            </a>
+        </section>
+
+        {% endif %}
+
+
+        <h2 class="section-heading" id="feed">
+            ✦ Explore The Feed
+        </h2>
+
+
+        {% for post in posts %}
+
+        <article class="glass post-card">
+
+            <div class="post-user">
+
+                <div class="avatar">✦</div>
+
+                <div>
+                    <h3>
+                        <a href="{% url 'profile' post.user.username %}">
+                            @{{ post.user.username }}
+                        </a>
+                    </h3>
+
+                    <small>{{ post.created_at }}</small>
+                </div>
+
+            </div>
+
+
+            <p class="post-content">{{ post.content }}</p>
+
+
+            <div class="post-stats">
+                ❤️ {{ post.likes.count }} Likes
+                <span>💬 {{ post.comments.count }} Comments</span>
+            </div>
+
+
+            {% if user.is_authenticated %}
+
+            <form method="POST" action="{% url 'like_post' post.id %}">
+                {% csrf_token %}
+
+                <button type="submit" class="secondary-btn">
+                    ♡ Like / Unlike
+                </button>
+            </form>
+
+            {% else %}
+
+            <a href="{% url 'login' %}">Login to Like</a>
+
+            {% endif %}
+
+
+            <hr>
+
+            <h4>✧ Conversation</h4>
+
+
+            {% for comment in post.comments.all %}
+
+            <div class="comment">
+
+                <strong>
+                    <a href="{% url 'profile' comment.user.username %}">
+                        @{{ comment.user.username }}
+                    </a>
+                </strong>
+
+                <p>{{ comment.content }}</p>
+
+            </div>
+
+            {% empty %}
+
+            <p class="muted">
+                No comments yet. Start the conversation!
+            </p>
+
+            {% endfor %}
+
+
+            {% if user.is_authenticated %}
+
+            <form
+                method="POST"
+                action="{% url 'add_comment' post.id %}"
+                class="comment-form"
+            >
+                {% csrf_token %}
+
+                <textarea
+                    name="content"
+                    placeholder="Write something meaningful..."
+                    required
+                ></textarea>
+
+                <button type="submit" class="secondary-btn">
+                    Send Comment ↗
+                </button>
+
+            </form>
+
+            {% else %}
+
+            <a href="{% url 'login' %}">Login to comment</a>
+
+            {% endif %}
+
+        </article>
+
+        {% empty %}
+
+        <div class="glass post-card">
+            <p class="muted">
+                No posts yet. Be the first to create a moment! ✦
+            </p>
+        </div>
+
+        {% endfor %}
+
+    </main>
+
+
+    <!-- RIGHT SIDEBAR -->
+
+    <aside class="right-sidebar">
+
+        <section class="glass people-card" id="discover">
+
+            <h2>✧ Discover People</h2>
+
+            <form
+                method="GET"
+                action="{% url 'feed' %}"
+                class="search-form"
+            >
+
+                <input
+                    type="text"
+                    name="q"
+                    value="{{ search_query }}"
+                    placeholder="Search username..."
+                >
+
+                <button type="submit" class="primary-btn">
+                    Explore People
+                </button>
+
+                {% if search_query %}
+
+                <a href="{% url 'feed' %}" class="clear-search">
+                    ✕ Clear Search
+                </a>
+
+                {% endif %}
+
+            </form>
+
+
+            {% for person in users %}
+
+            <div class="person">
+
+                <div class="avatar">✦</div>
+
+                <div class="person-info">
+
+                    <strong>
+                        <a href="{% url 'profile' person.username %}">
+                            @{{ person.username }}
+                        </a>
+                    </strong>
+
+                    <a href="{% url 'profile' person.username %}">
+                        View Profile
+                    </a>
+
+                </div>
+
+
+                {% if user.is_authenticated %}
+
+                <form method="POST" action="{% url 'follow_user' person.id %}">
+                    {% csrf_token %}
+
+                    <button type="submit" class="follow-btn">
+
+                        {% if person.id in following_ids %}
+                            Following
+                        {% else %}
+                            Follow
+                        {% endif %}
+
+                    </button>
+                </form>
+
+                {% endif %}
+
+            </div>
+
+            {% empty %}
+
+            <p class="muted">
+
+                {% if search_query %}
+                    No users found for "{{ search_query }}".
+                {% else %}
+                    No people to discover yet.
+                {% endif %}
+
+            </p>
+
+            {% endfor %}
+
+        </section>
+
+
+        <section class="glass right-note">
+            <h3>✦ Your Space</h3>
+
+            <p>
+                A place where your ideas matter,
+                your identity shines and
+                connections become meaningful.
+            </p>
+
+            <p>Made with 💜 for the CONNECTO community.</p>
+        </section>
+
+    </aside>
+
+</div>
+
+
+<script>
+
+    // Character Counter
+
+    const postContent = document.getElementById('postContent');
+    const charCount = document.getElementById('charCount');
+
+    if (postContent && charCount) {
+
+        postContent.addEventListener('input', function () {
+
+            charCount.textContent =
+                postContent.value.length + ' / 500 characters';
+
+        });
+
+    }
+
+
+    // Theme Toggle
+
+    const themeToggle = document.getElementById('themeToggle');
+
+    if (localStorage.getItem('connecto-theme') === 'light') {
+        document.body.classList.add('light-mode');
+    }
+
+    function updateThemeButton() {
+
+        if (document.body.classList.contains('light-mode')) {
+            themeToggle.textContent = '🌙 Dark Mode';
+        } else {
+            themeToggle.textContent = '☀️ Light Mode';
+        }
+
+    }
+
+    updateThemeButton();
+
+    themeToggle.addEventListener('click', function () {
+
+        document.body.classList.toggle('light-mode');
+
+        if (document.body.classList.contains('light-mode')) {
+            localStorage.setItem('connecto-theme', 'light');
+        } else {
+            localStorage.setItem('connecto-theme', 'dark');
+        }
+
+        updateThemeButton();
+
+    });
+
+</script>
+
+</body>
+</html>

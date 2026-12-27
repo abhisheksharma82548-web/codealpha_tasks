@@ -1,0 +1,195 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CONNECTO | Your Social World</title>
+    <link rel="stylesheet" href="{% static 'social/style.css' %}">
+</head>
+<body>
+
+<header class="topbar">
+    <h1>CONNECTO<span>.</span></h1>
+    <div class="top-links">
+        {% if user.is_authenticated %}
+            <span>Welcome, @{{ user.username }}</span>
+            <a href="{% url 'logout' %}">Logout</a>
+        {% else %}
+            <a href="{% url 'login' %}">Login</a>
+            <a href="{% url 'signup' %}">Sign Up</a>
+        {% endif %}
+    </div>
+</header>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <h3>MENU</h3>
+        <a href="{% url 'feed' %}">🏠 Home</a>
+
+        {% if user.is_authenticated %}
+            <a href="{% url 'profile' user.username %}">👤 My Profile</a>
+            <a href="{% url 'logout' %}">🚪 Logout</a>
+        {% else %}
+            <a href="{% url 'login' %}">🔐 Login</a>
+            <a href="{% url 'signup' %}">✨ Join CONNECTO</a>
+        {% endif %}
+
+        <div class="sidebar-note">
+            <h3>CONNECTO</h3>
+            <p>Connect with the world. Share your moments. Build friendships.</p>
+        </div>
+    </aside>
+
+    <main class="feed">
+
+        <section class="welcome-card">
+            <h2>Your world. Your people. 💜</h2>
+            <p>Share moments and connect with amazing people.</p>
+        </section>
+
+        {% if user.is_authenticated %}
+        <section class="create-card">
+            <h2>Create something ✨</h2>
+            <form method="POST" action="{% url 'create_post' %}">
+                {% csrf_token %}
+                <textarea
+                    id="postContent"
+                    name="content"
+                    placeholder="What's on your mind, @{{ user.username }}?"
+                    maxlength="500"
+                    required></textarea>
+
+                <div class="post-actions">
+                    <p id="charCount">0 / 500 characters</p>
+                    <button type="submit">Share Post 🚀</button>
+                </div>
+            </form>
+        </section>
+        {% else %}
+        <section class="create-card">
+            <h2>Join the conversation 💜</h2>
+            <p>Login or create an account to share your thoughts.</p>
+            <a href="{% url 'signup' %}">Create Account →</a>
+        </section>
+        {% endif %}
+
+        <h2 class="section-heading">Latest Posts</h2>
+
+        {% for post in posts %}
+        <article class="post-card">
+
+            <div class="post-user">
+                <div class="avatar">👤</div>
+                <div>
+                    <h3>
+                        <a href="{% url 'profile' post.user.username %}">
+                            @{{ post.user.username }}
+                        </a>
+                    </h3>
+                    <small>{{ post.created_at }}</small>
+                </div>
+            </div>
+
+            <p class="post-content">{{ post.content }}</p>
+
+            <div class="post-stats">
+                ❤️ {{ post.likes.count }} Likes
+                <span>💬 {{ post.comments.count }} Comments</span>
+            </div>
+
+            {% if user.is_authenticated %}
+            <form method="POST" action="{% url 'like_post' post.id %}">
+                {% csrf_token %}
+                <button type="submit" class="secondary-btn">❤️ Like / Unlike</button>
+            </form>
+            {% else %}
+                <a href="{% url 'login' %}">Login to Like</a>
+            {% endif %}
+
+            <hr>
+
+            <h4>Comments</h4>
+
+            {% for comment in post.comments.all %}
+            <div class="comment">
+                <strong>
+                    <a href="{% url 'profile' comment.user.username %}">
+                        @{{ comment.user.username }}
+                    </a>
+                </strong>
+                <p>{{ comment.content }}</p>
+            </div>
+            {% empty %}
+                <p class="muted">No comments yet. Be the first!</p>
+            {% endfor %}
+
+            {% if user.is_authenticated %}
+            <form method="POST" action="{% url 'add_comment' post.id %}">
+                {% csrf_token %}
+                <textarea name="content" placeholder="Write a comment..." required></textarea>
+                <button type="submit" class="secondary-btn">Add Comment</button>
+            </form>
+            {% else %}
+                <a href="{% url 'login' %}">Login to comment</a>
+            {% endif %}
+
+        </article>
+        {% empty %}
+            <p class="muted">No posts yet. Start the conversation!</p>
+        {% endfor %}
+
+    </main>
+
+    <aside class="right-sidebar">
+        <section class="people-card">
+            <h2>Discover People 🌍</h2>
+
+            {% for person in users %}
+            <div class="person">
+                <div class="avatar">👤</div>
+                <div class="person-info">
+                    <strong>
+                        <a href="{% url 'profile' person.username %}">
+                            @{{ person.username }}
+                        </a>
+                    </strong>
+                    <a href="{% url 'profile' person.username %}">View Profile</a>
+                </div>
+
+                {% if user.is_authenticated %}
+                <form method="POST" action="{% url 'follow_user' person.id %}">
+                    {% csrf_token %}
+                    <button type="submit" class="follow-btn">Follow</button>
+                </form>
+                {% endif %}
+            </div>
+            {% empty %}
+                <p class="muted">No people to discover yet.</p>
+            {% endfor %}
+        </section>
+
+        <section class="sidebar-note">
+            <h3>Made with 💜</h3>
+            <p>Welcome to CONNECTO — a place to share, connect and grow.</p>
+        </section>
+    </aside>
+
+</div>
+
+<script>
+    const postContent = document.getElementById('postContent');
+    const charCount = document.getElementById('charCount');
+
+    if (postContent && charCount) {
+        postContent.addEventListener('input', function () {
+            charCount.textContent =
+                postContent.value.length + ' / 500 characters';
+        });
+    }
+</script>
+
+</body>
+</html>

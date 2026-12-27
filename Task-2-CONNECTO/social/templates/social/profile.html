@@ -1,0 +1,241 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ profile_user.username }} | CONNECTO</title>
+
+    <link rel="stylesheet" href="{% static 'social/style.css' %}">
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #090b1e, #15102e, #101b3d) !important;
+            color: #f4f3ff !important;
+            min-height: 100vh;
+        }
+
+        .topbar {
+            background: rgba(13, 15, 40, 0.9) !important;
+            border-bottom: 1px solid rgba(139, 92, 246, 0.3);
+            backdrop-filter: blur(15px);
+        }
+
+        .topbar h1 {
+            color: #a78bfa !important;
+        }
+
+        .topbar a {
+            color: #d8ccff !important;
+        }
+
+        .profile-layout {
+            max-width: 1100px;
+            margin: 55px auto;
+            padding: 20px;
+        }
+
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            padding: 45px;
+            border-radius: 28px;
+            background: rgba(30, 27, 65, 0.75) !important;
+            border: 1px solid rgba(139, 92, 246, 0.35);
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(18px);
+        }
+
+        .profile-avatar {
+            width: 160px;
+            height: 160px;
+            min-width: 160px;
+            border-radius: 50%;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #7c3aed, #2563eb);
+            border: 4px solid #a78bfa;
+            box-shadow: 0 0 30px rgba(124, 58, 237, 0.4);
+        }
+
+        .profile-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .default-avatar {
+            font-size: 65px;
+        }
+
+        .profile-info h2 {
+            color: #c4b5fd !important;
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .profile-info p {
+            color: #cbd5e1 !important;
+            font-size: 17px;
+        }
+
+        .profile-stats {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+            margin: 25px 0;
+            color: #dbeafe !important;
+        }
+
+        .profile-stats strong {
+            color: #a78bfa !important;
+            font-size: 22px;
+        }
+
+        .edit-btn {
+            display: inline-block;
+            padding: 13px 25px;
+            border-radius: 30px;
+            background: linear-gradient(135deg, #7c3aed, #2563eb);
+            color: white !important;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .edit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(124, 58, 237, 0.4);
+        }
+
+        .profile-post-heading {
+            color: #c4b5fd !important;
+            margin: 45px 0 22px;
+            font-size: 27px;
+        }
+
+        .profile-post {
+            background: rgba(30, 27, 65, 0.8) !important;
+            border: 1px solid rgba(139, 92, 246, 0.25);
+            border-radius: 22px;
+            padding: 28px;
+            margin-bottom: 20px;
+            color: #f1f5f9 !important;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .profile-post p {
+            color: #f1f5f9 !important;
+            font-size: 17px;
+        }
+
+        .profile-post small {
+            display: block;
+            color: #94a3b8 !important;
+            margin: 15px 0;
+        }
+
+        .muted {
+            color: #a5b4fc !important;
+        }
+
+        .back-home {
+            margin: 35px 0;
+        }
+
+        .back-home a {
+            color: #a78bfa !important;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 17px;
+        }
+
+        .back-home a:hover {
+            color: #60a5fa !important;
+        }
+
+        @media (max-width: 650px) {
+            .profile-header {
+                flex-direction: column;
+                text-align: center;
+                padding: 25px 18px;
+            }
+
+            .profile-stats {
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .profile-info h2 {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="topbar">
+    <h1>CONNECTO<span>.</span></h1>
+    <div class="top-links">
+        <a href="{% url 'feed' %}">Home</a>
+        <a href="{% url 'logout' %}">Logout</a>
+    </div>
+</header>
+
+<main class="profile-layout">
+
+    <section class="profile-header">
+
+        <div class="profile-avatar">
+            {% if profile.profile_picture %}
+                <img src="{{ profile.profile_picture }}" alt="Profile Picture">
+            {% else %}
+                <div class="default-avatar">👤</div>
+            {% endif %}
+        </div>
+
+        <div class="profile-info">
+            <h2>@{{ profile_user.username }}</h2>
+
+            <p>{{ profile.bio|default:"Welcome to my CONNECTO profile!" }}</p>
+
+            <div class="profile-stats">
+                <span><strong>{{ user_posts.count }}</strong> Posts</span>
+                <span><strong>{{ followers_count }}</strong> Followers</span>
+                <span><strong>{{ following_count }}</strong> Following</span>
+            </div>
+
+            {% if user == profile_user %}
+                <a class="edit-btn" href="{% url 'edit_profile' %}">
+                    ✏️ Edit Profile
+                </a>
+            {% endif %}
+        </div>
+
+    </section>
+
+    <h2 class="profile-post-heading">My Posts ✨</h2>
+
+    {% for post in user_posts %}
+        <article class="profile-post">
+            <p>{{ post.content }}</p>
+            <small>{{ post.created_at }}</small>
+            <p>❤️ {{ post.likes.count }} Likes</p>
+        </article>
+    {% empty %}
+        <p class="muted">No posts yet. Share your first moment!</p>
+    {% endfor %}
+
+    <p class="back-home">
+        <a href="{% url 'feed' %}">← Back to Home</a>
+    </p>
+
+</main>
+
+</body>
+</html>

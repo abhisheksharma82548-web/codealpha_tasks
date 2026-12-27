@@ -1,0 +1,38 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Profile | CONNECTO</title>
+    <link rel="stylesheet" href="{% static 'social/style.css' %}">
+</head>
+<body>
+    <h1>CONNECTO</h1>
+
+    <div>
+        <h2>Edit Profile</h2>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <label for="bio">Bio</label>
+            <textarea id="bio" name="bio"
+                placeholder="Write something about yourself...">{{ profile.bio }}</textarea>
+
+            <label for="profile_picture">Profile Picture URL</label>
+            <input type="url" id="profile_picture"
+                name="profile_picture"
+                value="{{ profile.profile_picture }}"
+                placeholder="https://example.com/photo.jpg">
+
+            <button type="submit">Save Profile</button>
+        </form>
+
+        <p>
+            <a href="{% url 'profile' request.user.username %}">Cancel</a>
+        </p>
+    </div>
+</body>
+</html>

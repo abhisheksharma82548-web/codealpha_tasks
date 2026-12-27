@@ -1,0 +1,42 @@
+
+```html
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up | CONNECTO</title>
+    <link rel="stylesheet" href="{% static 'social/style.css' %}">
+</head>
+<body>
+
+<header class="topbar">
+    <h1>CONNECTO<span>.</span></h1>
+    <div class="top-links">
+        <a href="{% url 'feed' %}">Home</a>
+        <a href="{% url 'login' %}">Login</a>
+    </div>
+</header>
+
+<main class="auth-container">
+    <div class="auth-card">
+        <h2>Join CONNECTO! 💜</h2>
+        <p>Create your account and start connecting.</p>
+
+        <form method="POST">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Create Account 🚀</button>
+        </form>
+
+        <p class="auth-switch">
+            Already have an account?
+            <a href="{% url 'login' %}">Login</a>
+        </p>
+    </div>
+</main>
+
+</body>
+</html>
+```

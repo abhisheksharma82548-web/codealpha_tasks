@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Circle | CONNECTO</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+            color: white;
+            background: linear-gradient(135deg, #090914, #17113b, #101c3d);
+        }
+
+        .form-card {
+            width: 100%;
+            max-width: 500px;
+            padding: 35px;
+            border-radius: 22px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            color: #c3adff;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #b8b5d0;
+            margin-bottom: 28px;
+            line-height: 1.5;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 9px;
+            font-weight: bold;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 22px;
+            border: 1px solid #514777;
+            border-radius: 11px;
+            background: #17152b;
+            color: white;
+            font-size: 15px;
+            outline: none;
+        }
+
+        input:focus, textarea:focus {
+            border-color: #9270ff;
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 11px;
+            background: linear-gradient(90deg, #7448ed, #3978f6);
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 22px;
+            color: #c3adff;
+            text-decoration: none;
+        }
+
+        @media (max-width: 500px) {
+            .form-card {
+                padding: 25px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="form-card">
+
+    <h1>✨ Create Your Circle</h1>
+
+    <p class="subtitle">
+        Build your own community and bring your people together.
+    </p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label for="name">Circle Name</label>
+        <input
+            type="text"
+            id="name"
+            name="name"
+            placeholder="Example: Tech Squad"
+            maxlength="100"
+            required
+        >
+
+        <label for="description">Description</label>
+        <textarea
+            id="description"
+            name="description"
+            placeholder="What is your circle about?"
+        ></textarea>
+
+        <button type="submit">Create Circle 🚀</button>
+    </form>
+
+    <a class="back-link" href="{% url 'circle_list' %}">
+        ← Back to Circles
+    </a>
+
+</div>
+
+</body>
+</html>
