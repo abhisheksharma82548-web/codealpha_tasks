@@ -1,5 +1,3 @@
-
-
 # 🖤 NEXORA – Luxury E-Commerce Website
 
 **NEXORA** is a modern, responsive luxury e-commerce website built using Python and Django. It features a premium black-and-gold design with a smooth shopping experience.
@@ -37,9 +35,9 @@ codealpha_tasks/
     │   ├── migrations/
     │   └── templates/
     ├── screenshots/
-    │   ├── Screenshot 2026-12-25 192840.png
-    │   ├── Screenshot 2026-12-25 193040.png
-    │   └── Screenshot 2026-12-25 193158.png
+    │   ├── nexora-home.png
+    │   ├── nexora-products.png
+    │   └── nexora-cart.png
     ├── manage.py
     └── README.md
 ```
@@ -48,15 +46,15 @@ codealpha_tasks/
 
 ### 🖤 Homepage – Hero Section
 
-![NEXORA Homepage](screenshots/Screenshot%202026-12-25%20192840.png)
+![NEXORA Homepage](screenshots/nexora-home.png)
 
-### 🛍️ Products Collection – Part 1
+### 🛍️ Products Collection
 
-![NEXORA Products](screenshots/Screenshot%202026-12-25%20193040.png)
+![NEXORA Products](screenshots/nexora-products.png)
 
-### ✨ Products Collection – Part 2
+### 🛒 Shopping Cart
 
-![NEXORA More Products](screenshots/Screenshot%202026-12-25%20193158.png)
+![NEXORA Cart](screenshots/nexora-cart.png)
 
 ## 🚀 Installation and Setup
 
@@ -130,4 +128,3 @@ Developed as part of the **CodeAlpha Full Stack Development Internship**.
 ---
 
 **NEXORA – The Art of Premium Living.**
-
