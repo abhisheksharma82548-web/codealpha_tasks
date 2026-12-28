@@ -1,3 +1,5 @@
+
+
 # 🖤 NEXORA – Luxury E-Commerce Website
 
 **NEXORA** is a modern, responsive luxury e-commerce website built using Python and Django. It features a premium black-and-gold design with a smooth shopping experience.
@@ -28,43 +30,46 @@
 ## 📁 Project Structure
 
 ```text
-NEXORA-Ecommerce/
-├── config/
-├── store/
-│   ├── migrations/
-│   └── templates/
-├── manage.py
-├── main.py
-├── README.md
-└── .gitignore
+codealpha_tasks/
+└── Task-1-Ecommerce/
+    ├── config/
+    ├── store/
+    │   ├── migrations/
+    │   └── templates/
+    ├── screenshots/
+    │   ├── Screenshot 2026-12-25 192840.png
+    │   ├── Screenshot 2026-12-25 193040.png
+    │   └── Screenshot 2026-12-25 193158.png
+    ├── manage.py
+    └── README.md
 ```
 
 ## 📸 NEXORA Website Screenshots
 
 ### 🖤 Homepage – Hero Section
 
-![NEXORA Homepage](Screenshot%202026-12-25%20192840.png)
+![NEXORA Homepage](screenshots/Screenshot%202026-12-25%20192840.png)
 
 ### 🛍️ Products Collection – Part 1
 
-![NEXORA Products](Screenshot%202026-12-25%20193040.png)
+![NEXORA Products](screenshots/Screenshot%202026-12-25%20193040.png)
 
 ### ✨ Products Collection – Part 2
 
-![NEXORA More Products](Screenshot%202026-12-25%20193158.png)
+![NEXORA More Products](screenshots/Screenshot%202026-12-25%20193158.png)
 
 ## 🚀 Installation and Setup
 
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/abhisheksharma82548-web/NEXORA-Ecommerce.git
+git clone https://github.com/abhisheksharma82548-web/codealpha_tasks.git
 ```
 
 ### 2. Open the Project Folder
 
 ```bash
-cd NEXORA-Ecommerce
+cd codealpha_tasks/Task-1-Ecommerce
 ```
 
 ### 3. Create a Virtual Environment
@@ -105,9 +110,8 @@ python manage.py runserver
 
 ### 9. Open the Website
 
-Website: http://127.0.0.1:8000/
-
-Admin Panel: http://127.0.0.1:8000/admin/
+- Website: http://127.0.0.1:8000/
+- Admin Panel: http://127.0.0.1:8000/admin/
 
 ## ⚙️ Admin Setup
 
@@ -126,3 +130,4 @@ Developed as part of the **CodeAlpha Full Stack Development Internship**.
 ---
 
 **NEXORA – The Art of Premium Living.**
+
